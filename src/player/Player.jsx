@@ -6,7 +6,7 @@ import { RigidBody, CapsuleCollider } from '@react-three/rapier'
 import { SPEED, getMovementInput, movementVector } from './movement.js'
 import { yawFromQuaternion } from './cameraYaw.js'
 import { enterSite } from '../navigation/enterSite.js'
-import { sites } from '../config/sites.js'
+import { siteById } from '../config/sites.js'
 import { useStore } from '../state/store.js'
 
 // The dynamic capsule's center rests ~0.9 m above the ground (half-height 0.5 +
@@ -24,7 +24,7 @@ export default function Player() {
       keys.current.add(e.code)
       if (e.code === 'KeyE') {
         const id = useStore.getState().nearbyBuilding
-        const site = id ? sites.find((s) => s.id === id) : null
+        const site = id ? siteById(id) : null
         if (site) enterSite(site.url)
       }
     }

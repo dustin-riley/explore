@@ -1,6 +1,6 @@
 // src/ui/Hud.jsx
 import { useStore } from '../state/store.js'
-import { sites } from '../config/sites.js'
+import { siteById } from '../config/sites.js'
 
 const overlay = {
   position: 'fixed', inset: 0, pointerEvents: 'none',
@@ -10,7 +10,7 @@ const overlay = {
 
 export default function Hud() {
   const nearbyBuilding = useStore((s) => s.nearbyBuilding)
-  const site = nearbyBuilding ? sites.find((s) => s.id === nearbyBuilding) : null
+  const site = nearbyBuilding ? siteById(nearbyBuilding) : null
 
   return (
     <div style={overlay}>

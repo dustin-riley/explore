@@ -6,3 +6,7 @@ export const sites = [
   { id: 'scorigami', name: 'Scorigami', url: 'https://scorigami.dustinriley.com/', model: null, color: '#3d9970' },
   { id: 'syncfit',   name: 'SyncFit',   url: 'https://syncfit-chi.vercel.app/',    model: null, color: '#4a6fa5' },
 ]
+
+export function siteById(id) {
+  return sites.find((s) => s.id === id) ?? null
+}

@@ -11,7 +11,8 @@ const SENSOR_HALF = 4.5 // half-extent (x,z) of the trigger cuboid
 
 export default function Building({ site, position }) {
   const [x, z] = position
-  const setNearby = useStore((s) => s.setNearbyBuilding)
+  const enterBuilding = useStore((s) => s.enterBuilding)
+  const exitBuilding = useStore((s) => s.exitBuilding)
 
   return (
     <group position={[x, 0, z]}>
@@ -38,15 +39,10 @@ export default function Building({ site, position }) {
           onIntersectionEnter={({ other }) => {
             // `other.rigidBody` is the rapier body; the RigidBody `userData` prop
             // is stored there (NOT on `other.rigidBodyObject`, the Three.js object).
-            if (other.rigidBody?.userData?.isPlayer) setNearby(site.id)
+            if (other.rigidBody?.userData?.isPlayer) enterBuilding(site.id)
           }}
           onIntersectionExit={({ other }) => {
-            // Clear only if we still own the prompt, so overlapping zones hand
-            // off without flickering to null.
-            if (other.rigidBody?.userData?.isPlayer &&
-                useStore.getState().nearbyBuilding === site.id) {
-              setNearby(null)
-            }
+            if (other.rigidBody?.userData?.isPlayer) exitBuilding(site.id)
           }}
         />
       </RigidBody>
