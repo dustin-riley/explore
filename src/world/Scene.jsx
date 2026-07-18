@@ -1,9 +1,9 @@
 // src/world/Scene.jsx
 import { Sky } from '@react-three/drei'
 import { Physics, RigidBody, CuboidCollider } from '@react-three/rapier'
+import { WORLD_HALF } from './constants.js'
 
-// Half-extent of the square play area, in meters. Play area is 2*WORLD_HALF wide.
-export const WORLD_HALF = 25
+export { WORLD_HALF }
 const WALL_HEIGHT = 10
 
 export default function Scene({ children }) {
