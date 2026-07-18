@@ -9,6 +9,21 @@ this brief into a full step-by-step TDD plan at
 **Depends on:** Phase 1 complete (running R3F app with `<Scene>`, `<Player>`,
 `<Physics>`, boundary walls, `movement.js`).
 
+## Carried forward from Phase 1 (address as part of this phase)
+
+These were flagged by Phase 1's final review as non-blocking there but relevant
+once real-scale buildings exist:
+
+- **Eye-height reconciliation.** `Player.jsx` sets the camera 1.6 m above the
+  capsule *body center*, but the resting dynamic capsule center sits ~0.9 m up,
+  so the actual camera height above ground is ~2.5 m, not 1.6 m. Invisible in the
+  empty world; noticeable against buildings/doors sized to human scale. Reconcile
+  (offset the camera by eye-height-minus-center, or size buildings to the true
+  camera height) before/while placing buildings so proportions read correctly.
+- **Blur stuck-key (polish).** Held movement keys aren't cleared on window blur —
+  alt-tabbing while holding W leaves it "pressed" (its `keyup` never fires). Add a
+  `window` `blur` handler that calls `keys.current.clear()` in `Player.jsx`.
+
 ## Goal
 
 Add the core loop: placeholder buildings placed from a config array, proximity
