@@ -1,6 +1,7 @@
 // src/App.jsx
 import { Canvas } from '@react-three/fiber'
 import Scene from './world/Scene.jsx'
+import Village from './world/Village.jsx'
 import Player from './player/Player.jsx'
 
 export default function App() {
@@ -11,6 +12,7 @@ export default function App() {
       camera={{ fov: 70, position: [0, 1.6, 5] }}
     >
       <Scene>
+        <Village />
         <Player />
       </Scene>
     </Canvas>
