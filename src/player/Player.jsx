@@ -12,6 +12,15 @@ export default function Player() {
   const keys = useRef(new Set())
   const { camera } = useThree()
 
+  // PointerLockControls composes camera orientation using a 'YXZ' Euler
+  // order (yaw about Y, then pitch about X). The default Object3D Euler
+  // order is 'XYZ', which makes camera.rotation.y diverge from true Y-axis
+  // yaw whenever pitch is nonzero. Set the order once so camera.rotation.y
+  // reads pure yaw every frame.
+  useEffect(() => {
+    camera.rotation.order = 'YXZ'
+  }, [camera])
+
   // Track pressed keys by KeyboardEvent.code.
   useEffect(() => {
     const down = (e) => keys.current.add(e.code)
