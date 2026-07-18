@@ -19,7 +19,7 @@ Deployed on Vercel (static build, output `dist/`).
 
 ## Status
 - [x] Phase 1: first-person world (walk around, collision boundaries)
-- [ ] Phase 2: destinations (buildings + redirect)
+- [x] Phase 2: destinations (buildings + redirect)
 - [ ] Phase 3: art pass (CC0 assets, dressing)
 - [ ] Phase 4: mobile controls + 2D fallback
 - [ ] Phase 5: redirect transition
